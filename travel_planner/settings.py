@@ -105,7 +105,7 @@ MEDIA_ROOT = BASE_DIR / 'media'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Authentication Settings
-LOGIN_URL = '/planner/login/'
+LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/planner/'
 LOGOUT_REDIRECT_URL = '/planner/'
 
