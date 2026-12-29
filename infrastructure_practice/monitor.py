@@ -31,7 +31,10 @@ def check_http_service(url: str, timeout: float) -> tuple[bool, str]:
         with urlopen(url, timeout=timeout) as response:
             return 200 <= response.status < 400, f"HTTP {response.status} from {url}"
     except HTTPError as exc:
-        return False, f"HTTP {exc.code} from {url}"
+        # A 4xx means the web server answered (the path/auth may be wrong);
+        # a 5xx indicates an application/server-side failure.
+        reachable = 400 <= exc.code < 500
+        return reachable, f"HTTP {exc.code} (server responded) from {url}"
     except (URLError, TimeoutError, OSError) as exc:
         return False, f"Cannot reach {url}: {exc}"
 
